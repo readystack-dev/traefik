@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:a7980372e214b6e7f5977a1c83fa495da0bb2c54dd5ae88a101398776962dfc5
-config_digest=sha256:d8ed0a121b3b0d24fb3030bb2f3b2ed741c9f696c98d466d808358b2ee29767c
-tag=readystack/traefik:v3.8.0-CE-ubuntu24.04-r1
+image_manifest_digest=sha256:455adeef960742dec08a35f945ab08f51da56c7a74013e84b197d8bfa661a947
+config_digest=sha256:350992db423c12893efe59a439dcf434a1d21b4d6ba13bc8851885575be37ba6
+tag=readystack/traefik:v3.8.0-CE-ubuntu24.04-r2
 probe_port=8080
 probe_path=/ping
 probe_timeout=180

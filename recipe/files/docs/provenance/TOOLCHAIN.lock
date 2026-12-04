@@ -19,6 +19,16 @@
       "min_version": "2.39-0ubuntu8.12",
       "package": "libc6",
       "reason": "USN-9065-1 (UBUNTU-CVE-2026-84243, high): libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12, published 2026-11-13, found by the CVE tick of 2026-11-13T11:20Z on v3.7.18-CE-ubuntu24.04-r1. Mirrored in product-kits/traefik/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.16 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/traefik/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.16 -> 3.0.13-0ubuntu3.18. Mirrored in product-kits/traefik/build/Dockerfile.vendor as a fail-closed `atleast` check of the vendored packages (hand kits do not read apt_refresh)."
     }
   ],
   "binaries_from_component_images": [],
@@ -34,7 +44,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1242,
+  "chain_id": 1438,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -114,9 +124,9 @@
     "go_version_required": "1.27.0",
     "ref": "v3.8.0",
     "repo": "https://github.com/traefik/traefik",
-    "source_date_epoch": 1795577779,
+    "source_date_epoch": 1796332973,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.8.0-CE-ubuntu24.04-r1 was cut (2026-11-25T03:36:19Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 644b1f19cf03, dated 2026-11-23T10:52:13Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v3.8.0-CE-ubuntu24.04-r2 was cut (2026-12-03T21:22:53Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 644b1f19cf03, dated 2026-11-23T10:52:13Z (source.commit_epoch)."
   },
   "version": "v3.8.0"
 }

@@ -6,9 +6,9 @@
       "ref": "golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795577779,
-    "tree_hash": "sha256:c93f3309df934ade298db31a08ef0baeb66744327fdc0bb898866cb8e54ae639"
+    "source_date_epoch": 1796332973,
+    "tree_hash": "sha256:e243354b268b174096d0010553bbb5ca95831ef4a6d8d91db271c26f97ea2758"
   },
   "probe": {
     "http_path": "/ping",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:d8ed0a121b3b0d24fb3030bb2f3b2ed741c9f696c98d466d808358b2ee29767c",
-    "image_manifest_digest": "sha256:a7980372e214b6e7f5977a1c83fa495da0bb2c54dd5ae88a101398776962dfc5",
-    "name": "docker.io/readystack/traefik:v3.8.0-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:350992db423c12893efe59a439dcf434a1d21b4d6ba13bc8851885575be37ba6",
+    "image_manifest_digest": "sha256:455adeef960742dec08a35f945ab08f51da56c7a74013e84b197d8bfa661a947",
+    "name": "docker.io/readystack/traefik:v3.8.0-CE-ubuntu24.04-r2"
   }
 }

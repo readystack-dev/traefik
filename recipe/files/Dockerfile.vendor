@@ -35,7 +35,7 @@ RUN git clone --depth 1 --branch v3.8.0 -q https://github.com/traefik/traefik . 
 # whatever the build host has cached, and the digest this kit used to pin under that tag was go1.26.4.
 # Go 1.27 since v3.7.17 (upstream builds its releases with Go 1.27 from v3.7.17, docs/content/migrate/v3.md): v3.8.0's
 # go.mod still says `go 1.27.0` and its .go-version `1.27`, so under GOTOOLCHAIN=local a 1.26 toolchain cannot build it.
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS govendor
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS govendor
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /src
@@ -44,8 +44,8 @@ RUN git clone --depth 1 --branch v3.8.0 -q https://github.com/traefik/traefik . 
 COPY --from=webui /w/webui/static/ webui/static/
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 RUN v=$(go env GOVERSION) && echo "vendor toolchain $v" && \
-    [ "$(printf '%s\n%s\n' go1.27.4 "$v" | sort -V | head -n1)" = go1.27.4 ] || \
-    { echo "vendor toolchain is '$v', older than the go1.27.4 floor" >&2; exit 1; }
+    [ "$(printf '%s\n%s\n' go1.27.5 "$v" | sort -V | head -n1)" = go1.27.5 ] || \
+    { echo "vendor toolchain is '$v', older than the go1.27.5 floor" >&2; exit 1; }
 # CVE remediation: raise grpc + the golang.org/x/* deps that carry the bulk of
 # Go-module CVEs (HTTP/2, crypto, text) to EXACT versions (mirrors strategy
 # dep_bumps), then re-vendor and prove it still builds + embeds.
@@ -126,7 +126,7 @@ RUN atleast() { v=$(awk -F'\t' -v p="$1" '$1 == p {print $2}' /chisel/packages.t
       if [ -z "$v" ]; then echo "apt floor $1 $2: not in the cut"; return 0; fi; \
       dpkg --compare-versions "$v" ge "$2" || { echo "apt floor $1 $2 did not take: $v" >&2; return 1; }; \
       echo "apt floor $1 $2: $v"; } && \
-    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast libpcre2-8-0 10.42-4ubuntu2.2 && atleast libc6 2.39-0ubuntu8.12 && atleast libssl3t64 3.0.13-0ubuntu3.18 && atleast openssl 3.0.13-0ubuntu3.18
+    atleast apt 2.8.4ubuntu0.1 && atleast libapt-pkg6.0t64 2.8.4ubuntu0.1 && atleast libpcre2-8-0 10.42-4ubuntu2.2 && atleast libc6 2.39-0ubuntu8.13 && atleast libssl3t64 3.0.13-0ubuntu3.18 && atleast openssl 3.0.13-0ubuntu3.18
 
 FROM scratch AS export
 COPY --from=govendor /src /traefik-src

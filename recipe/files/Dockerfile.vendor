@@ -68,7 +68,7 @@ RUN floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}' "$1" 2>"$
         { echo "floor $1 $2 did not take: the module resolved to $cur" >&2; return 1; }; echo "held $1 $cur (floor $2)"; } && \
     floor google.golang.org/grpc v1.83.2 && \
     floor golang.org/x/crypto v0.58.0 && \
-    floor golang.org/x/net v0.62.0 && \
+    floor golang.org/x/net v0.64.0 && \
     floor golang.org/x/sys v0.49.0 && \
     floor golang.org/x/text v0.43.0 && floor github.com/go-jose/go-jose/v4 v4.1.6 && \
     floor github.com/andybalholm/brotli v1.2.7 && \
@@ -86,7 +86,7 @@ RUN floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}' "$1" 2>"$
 #   rejects a nested repo with "another git repository inside your current repository".
 
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \

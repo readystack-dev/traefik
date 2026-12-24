@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797405800,
-    "tree_hash": "sha256:972e42c1308014f6ff573fcca1ee964c9561f2de69923338540ff8ed9cc0eeb3"
+    "source_date_epoch": 1798104185,
+    "tree_hash": "sha256:a2a37bfede4133e129f2c89b4ac695350d7b3291c7bb69100a0faee9941f4699"
   },
   "probe": {
     "http_path": "/ping",
@@ -31,8 +31,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:2d5755ac4b90756571ce8b79f8d8eda74ce49f3af994fb2202bad52f9145d482",
-    "image_manifest_digest": "sha256:c1508ec4b2f723f29df1ccef3758278e5e4a1d960f1e207539e1ab00c0f03bc3",
-    "name": "docker.io/readystack/traefik:v3.8.0-CE-ubuntu24.04-r4"
+    "config_digest": "sha256:7347c6d35827214662c16210c7e4dea97d25067819e157c7baf5de56d572aec0",
+    "image_manifest_digest": "sha256:4d2b30743272d53a66326758843eda48a989f97a7a91ff9354ed0384a316f983",
+    "name": "docker.io/readystack/traefik:v3.8.0-CE-ubuntu24.04-r5"
   }
 }

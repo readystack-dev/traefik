@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Ftraefik-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/traefik) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/traefik)](https://hub.docker.com/r/readystack/traefik) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/traefik) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Ftraefik-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/traefik) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/traefik)](https://hub.docker.com/r/readystack/traefik)
 
 # Traefik: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/traefik:v3.8.0-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/traefik:v3.8.0-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v3.8.0-CE-ubuntu24.04-r4](https://github.com/readystack-dev/traefik/releases/tag/v3.8.0-CE-ubuntu24.04-r4)
-- Image: [`docker.io/readystack/traefik:v3.8.0-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/traefik/tags), manifest digest `sha256:c1508ec4b2f723f29df1ccef3758278e5e4a1d960f1e207539e1ab00c0f03bc3`
+- Release: [v3.8.0-CE-ubuntu24.04-r5](https://github.com/readystack-dev/traefik/releases/tag/v3.8.0-CE-ubuntu24.04-r5)
+- Image: [`docker.io/readystack/traefik:v3.8.0-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/traefik/tags), manifest digest `sha256:4af3ff1faf13baa6070bf44cc3d78d1742c2d56c01e00e6a57dbee79c43b8d1d`
 - Product page: https://readystack.dev/products/traefik
-- Source and build recipe: https://readystack.dev/products/traefik/recipe
-- Build trail: https://readystack.dev/products/traefik/trail/v3.8.0-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=traefik
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A team deploys new microservices to Kubernetes every week. Each s
 
 From the upstream project's own description: https://github.com/traefik/traefik.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-16 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 9 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`traefik`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-16; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/traefik.
-
 Traefik is distributed under its upstream licence (MIT); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v3.8.0-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/traefik/releases/tag/v3.8.0-CE-ubuntu24.04-r4): `ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r4.tar.gz` (525.1 MB), SHA-256 `4c2f29c7b778a87c210bebc873868f4cf0b7b5b7f671152f702b3fad6323c353`.
+From the [v3.8.0-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/traefik/releases/tag/v3.8.0-CE-ubuntu24.04-r5): `ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r5.tar.gz` (525.1 MB), SHA-256 `7ed047f7b0603d2c4afe58a0d09133b8cd82269d3194ce57b01270b4a3e0b5e9`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r4.rebuild.json
+  --bundle ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r5.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r4.tar.gz
-cd v3.8.0-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r5.tar.gz
+cd v3.8.0-CE-ubuntu24.04-r5
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-traefik-v3.8.0-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

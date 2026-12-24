@@ -28,7 +28,7 @@ FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797405800
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798104185
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 
 # ---- rootfs: the chiselled Ubuntu 24.04 runtime (vendored/chisel, cut by Dockerfile.vendor's chiselcut stage from
@@ -37,7 +37,7 @@ RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # non-root traefik user also where the runtime keeps net.ipv4.ip_unprivileged_port_start at 1024; the file
 # capability travels as the security.capability xattr.
 FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS rootfs
-ARG SOURCE_DATE_EPOCH=1797405800
+ARG SOURCE_DATE_EPOCH=1798104185
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'traefik:x:999:999::/var/lib/traefik:/bin/sh\n' >> /rootfs/etc/passwd && \
     printf 'traefik:x:999:\n' >> /rootfs/etc/group && \
@@ -59,7 +59,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1797405800
+ARG SOURCE_DATE_EPOCH=1798104185
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s \
@@ -73,7 +73,7 @@ ENTRYPOINT ["traefik","--ping=true","--api.insecure=true","--api.dashboard=true"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.title="Traefik"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/traefik"
-LABEL org.opencontainers.image.version="v3.8.0-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="v3.8.0-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.revision="644b1f19cf031ec079cca10fad0c86e5ab7181b7"
 LABEL readystack.upstream.source="https://github.com/traefik/traefik"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/traefik"
